@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Loaded } from "../App";
 import { fmt, label, pct } from "../lib/format";
 import type { Insight } from "../lib/types";
@@ -17,10 +17,42 @@ function Sql({ sql }: { sql: string }) {
   );
 }
 
+/** Counts up to `value` once, on mount; shows it straight away with reduced motion. */
+function CountUp({ value }: { value: number }) {
+  const [reduce] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [v, setV] = useState(reduce ? value : 0);
+  useEffect(() => {
+    if (reduce) return;
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (now: number) => {
+      const k = Math.min(1, (now - t0) / 1100);
+      setV(value * (1 - (1 - k) ** 3));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value, reduce]);
+  return <>{fmt(Math.round(reduce ? value : v))}</>;
+}
+
 function Card({ insight, i }: { insight: Insight; i: number }) {
   const wide = insight.id === "trend";
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e?.isIntersecting) {
+        el.classList.add("seen");
+        io.disconnect();
+      }
+    }, { rootMargin: "0px 0px -8% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <article className={`card ${wide ? "wide" : ""}`} style={{ "--i": i } as CSSProperties}>
+    <article ref={ref} className={`card ${wide ? "wide" : ""}`} style={{ "--i": i } as CSSProperties}>
       <h3>{insight.title}</h3>
       <p className="note">{insight.note}</p>
       {insight.chart.kind === "table" ? (
@@ -62,7 +94,9 @@ export function Report({ data, onReset }: { data: Loaded; onReset: () => void })
           <dl className="stats">
             <div>
               <dt>Rows</dt>
-              <dd>{fmt(p.rows)}</dd>
+              <dd>
+                <CountUp value={p.rows} />
+              </dd>
             </div>
             <div>
               <dt>Columns</dt>

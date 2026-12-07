@@ -112,13 +112,24 @@ export function Chart({ spec, height = 320, label }: { spec: Exclude<ChartSpec, 
     const el = ref.current;
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const chart = echarts.init(el, undefined, { renderer: "canvas" });
-    chart.setOption(optionsFor(spec, !reduce));
-    const ro = new ResizeObserver(() => chart.resize());
-    ro.observe(el);
+    let chart: echarts.ECharts | null = null;
+    const ro = new ResizeObserver(() => chart?.resize());
+    // Draw only once it's on screen, so the entrance animation is actually seen.
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting || chart) return;
+        chart = echarts.init(el, undefined, { renderer: "canvas" });
+        chart.setOption(optionsFor(spec, !reduce));
+        ro.observe(el);
+        io.disconnect();
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    io.observe(el);
     return () => {
+      io.disconnect();
       ro.disconnect();
-      chart.dispose();
+      chart?.dispose();
     };
   }, [spec]);
   return <div ref={ref} role="img" aria-label={label} style={{ height, width: "100%" }} />;

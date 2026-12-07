@@ -3,6 +3,14 @@
 Drop in a spreadsheet and get the story: Pocket Analyst profiles every column, charts what stands out, and answers
 questions in plain English. It runs entirely in your browser. Your file is never uploaded.
 
+## The front page
+
+The landing page is a scroll story, built on the real engine. The hero's cells (Seattle's monthly highs from the sample)
+reorganise from a spreadsheet into a bar chart and then a line as you scroll. Each chapter pins while you scroll through
+it: the sample loads into DuckDB for real, its columns get typed, the actual findings and their SQL appear one by one, and
+an example question types out with a query that runs live on the sample. The example question and query are written
+ahead of time and labelled as such; in the app the model writes them. On phones the chapters stack and play in turn.
+
 ## What it does
 
 | | |
