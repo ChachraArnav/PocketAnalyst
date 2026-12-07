@@ -1,0 +1,125 @@
+import { useMemo, useState, type CSSProperties } from "react";
+import type { Loaded } from "../App";
+import { fmt, label, pct } from "../lib/format";
+import type { Insight } from "../lib/types";
+import { Ask } from "./Ask";
+import { Chart } from "./Chart";
+import { ResultTable } from "./ResultTable";
+
+function Sql({ sql }: { sql: string }) {
+  return (
+    <details className="sql">
+      <summary>Show the SQL</summary>
+      <pre>
+        <code>{sql}</code>
+      </pre>
+    </details>
+  );
+}
+
+function Card({ insight, i }: { insight: Insight; i: number }) {
+  const wide = insight.id === "trend";
+  return (
+    <article className={`card ${wide ? "wide" : ""}`} style={{ "--i": i } as CSSProperties}>
+      <h3>{insight.title}</h3>
+      <p className="note">{insight.note}</p>
+      {insight.chart.kind === "table" ? (
+        <ResultTable rows={insight.chart.rows} columns={insight.chart.columns} />
+      ) : (
+        <Chart spec={insight.chart} height={wide ? 360 : 300} label={`${insight.title} ${insight.note}`} />
+      )}
+      <Sql sql={insight.sql} />
+    </article>
+  );
+}
+
+const KIND_LABEL = { number: "Number", time: "Date", category: "Category", text: "Text" } as const;
+
+export function Report({ data, onReset }: { data: Loaded; onReset: () => void }) {
+  const { profile: p } = data;
+  const [tab, setTab] = useState<"insights" | "data">("insights");
+  const time = p.columns.find((c) => c.kind === "time");
+  const missing = useMemo(() => p.columns.reduce((s, c) => s + c.nullPct, 0) / Math.max(1, p.columns.length), [p.columns]);
+
+  return (
+    <div className="report">
+      <header className="bar">
+        <span className="brand">
+          <span className="logo" aria-hidden="true" />
+          Pocket Analyst
+        </span>
+        <span className="file" title={data.name}>
+          {data.name}
+        </span>
+        <button type="button" className="ghost" onClick={onReset}>
+          Open another file
+        </button>
+      </header>
+
+      <main className="report-main">
+        <section className="intro" aria-labelledby="report-title">
+          <h1 id="report-title">{label(data.name.replace(/\.[a-z]+$/i, ""))}</h1>
+          <dl className="stats">
+            <div>
+              <dt>Rows</dt>
+              <dd>{fmt(p.rows)}</dd>
+            </div>
+            <div>
+              <dt>Columns</dt>
+              <dd>{p.columns.length}</dd>
+            </div>
+            {time ? (
+              <div>
+                <dt>Covers</dt>
+                <dd className="small">
+                  {time.min?.slice(0, 10)} to {time.max?.slice(0, 10)}
+                </dd>
+              </div>
+            ) : null}
+            <div>
+              <dt>Missing values</dt>
+              <dd>{pct(missing)}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <Ask data={data} />
+
+        <nav className="tabs" aria-label="Report views">
+          <button type="button" aria-pressed={tab === "insights"} onClick={() => setTab("insights")}>
+            What stands out
+          </button>
+          <button type="button" aria-pressed={tab === "data"} onClick={() => setTab("data")}>
+            The data
+          </button>
+        </nav>
+
+        {tab === "insights" ? (
+          <section className="cards" aria-label="Findings">
+            {data.insights.length ? (
+              data.insights.map((ins, i) => <Card key={ins.id} insight={ins} i={i} />)
+            ) : (
+              <p className="empty">No charts fit this file automatically. Ask a question above instead.</p>
+            )}
+          </section>
+        ) : (
+          <section aria-label="Columns and first rows" className="data-view">
+            <ul className="columns">
+              {p.columns.map((c) => (
+                <li key={c.name}>
+                  <strong>{c.name}</strong>
+                  <span className={`kind k-${c.kind}`}>{KIND_LABEL[c.kind]}</span>
+                  <span className="meta">
+                    {fmt(c.distinct)} distinct{c.nullPct > 0 ? `, ${pct(c.nullPct)} missing` : ""}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <h2 className="sub">First {data.preview.length} rows</h2>
+            <ResultTable rows={data.preview} columns={p.columns.map((c) => c.name)} />
+          </section>
+        )}
+      </main>
+    </div>
+  );
+}
