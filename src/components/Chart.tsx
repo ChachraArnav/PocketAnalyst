@@ -1,5 +1,5 @@
 import { BarChart, HeatmapChart, LineChart, ScatterChart } from "echarts/charts";
-import { GridComponent, LegendComponent, TooltipComponent, VisualMapComponent } from "echarts/components";
+import { GridComponent, LegendComponent, MarkAreaComponent, TooltipComponent, VisualMapComponent } from "echarts/components";
 import * as echarts from "echarts/core";
 import { CanvasRenderer } from "echarts/renderers";
 import { useEffect, useRef } from "react";
@@ -7,7 +7,7 @@ import { fmt } from "../lib/format";
 import { DIVERGING, INK, SERIES } from "../lib/palette";
 import type { ChartSpec } from "../lib/types";
 
-echarts.use([LineChart, BarChart, ScatterChart, HeatmapChart, GridComponent, TooltipComponent, LegendComponent, VisualMapComponent, CanvasRenderer]);
+echarts.use([LineChart, BarChart, ScatterChart, HeatmapChart, GridComponent, TooltipComponent, LegendComponent, VisualMapComponent, MarkAreaComponent, CanvasRenderer]);
 
 const font = { fontFamily: "Figtree Variable, system-ui, sans-serif", color: INK.muted, fontSize: 12 };
 const axis = {
@@ -105,9 +105,26 @@ export function optionsFor(spec: Exclude<ChartSpec, { kind: "table" }>, animate:
   }
 }
 
-/** Renders a chart spec; redraws on resize and disposes on unmount. */
-export function Chart({ spec, height = 320, label }: { spec: Exclude<ChartSpec, { kind: "table" }>; height?: number; label: string }) {
+/** Renders a chart spec; redraws on resize and disposes on unmount. A line chart can report clicks on its x axis through `onPick` and mark `picked`. */
+export function Chart({
+  spec,
+  height = 320,
+  label,
+  onPick,
+  picked,
+}: {
+  spec: Exclude<ChartSpec, { kind: "table" }>;
+  height?: number;
+  label: string;
+  onPick?: (index: number) => void;
+  picked?: number | null;
+}) {
   const ref = useRef<HTMLDivElement>(null);
+  const inst = useRef<echarts.ECharts | null>(null);
+  const pick = useRef(onPick);
+  useEffect(() => {
+    pick.current = onPick;
+  }, [onPick]);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -120,6 +137,20 @@ export function Chart({ spec, height = 320, label }: { spec: Exclude<ChartSpec, 
         if (!entry?.isIntersecting || chart) return;
         chart = echarts.init(el, undefined, { renderer: "canvas" });
         chart.setOption(optionsFor(spec, !reduce));
+        inst.current = chart;
+        if (spec.kind === "line") {
+          const zr = chart.getZr();
+          zr.on("click", (e: { offsetX: number; offsetY: number }) => {
+            const pt = [e.offsetX, e.offsetY];
+            if (!pick.current || !chart?.containPixel({ gridIndex: 0 }, pt)) return;
+            const got = chart.convertFromPixel({ gridIndex: 0 }, pt) as number | number[];
+            const x = Array.isArray(got) ? got[0] : got;
+            if (Number.isFinite(x)) pick.current(Math.round(x));
+          });
+          zr.on("mousemove", (e: { offsetX: number; offsetY: number }) => {
+            zr.setCursorStyle(pick.current && chart?.containPixel({ gridIndex: 0 }, [e.offsetX, e.offsetY]) ? "pointer" : "default");
+          });
+        }
         ro.observe(el);
         io.disconnect();
       },
@@ -130,7 +161,17 @@ export function Chart({ spec, height = 320, label }: { spec: Exclude<ChartSpec, 
       io.disconnect();
       ro.disconnect();
       chart?.dispose();
+      inst.current = null;
     };
   }, [spec]);
+  useEffect(() => {
+    const chart = inst.current;
+    if (!chart || spec.kind !== "line") return;
+    const on = picked !== null && picked !== undefined && picked > 0 && picked < spec.x.length;
+    const area = on
+      ? { silent: true, itemStyle: { color: "rgba(63,214,184,0.12)", borderColor: "rgba(63,214,184,0.5)", borderWidth: 1 }, data: [[{ xAxis: spec.x[picked - 1] }, { xAxis: spec.x[picked] }]] }
+      : { data: [] };
+    chart.setOption({ series: [{ markArea: area }] });
+  }, [picked, spec]);
   return <div ref={ref} role="img" aria-label={label} style={{ height, width: "100%" }} />;
 }

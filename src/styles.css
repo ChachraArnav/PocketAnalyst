@@ -958,3 +958,229 @@ tr:last-child td {
   opacity: 1;
   transform: none;
 }
+
+/* Why did it change? */
+.why {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.why-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.why-head label {
+  font-weight: 650;
+}
+.why-head select {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  max-width: 100%;
+}
+.why-wait {
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+.why-body {
+  animation: why-in 0.5s var(--ease);
+}
+@keyframes why-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.why-line {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 14px 0 12px;
+  text-wrap: balance;
+}
+.why-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.why-tabs button {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.why-tabs button[aria-pressed="true"] {
+  background: var(--raised);
+  color: var(--text);
+  border-color: var(--accent);
+}
+.parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.parts li {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) 4.5rem minmax(0, 8rem);
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.parts .g {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.parts .track {
+  position: relative;
+  height: 14px;
+}
+.parts .track::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  bottom: -3px;
+  width: 1px;
+  background: var(--line-strong);
+}
+.parts .fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 4px;
+  transform-origin: left;
+  animation: grow 0.6s var(--ease) both;
+}
+.parts .fill.pos {
+  left: 50%;
+  background: #00a888;
+}
+.parts .fill.neg {
+  right: 50%;
+  background: #e76624;
+  transform-origin: right;
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.parts .v {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.parts .ba {
+  color: var(--subtle);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.why-note {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 12px 0 0;
+  max-width: 70ch;
+}
+@media (max-width: 560px) {
+  .parts li {
+    grid-template-columns: minmax(0, 6rem) minmax(0, 1fr) 4rem;
+  }
+  .parts .ba {
+    display: none;
+  }
+}
+
+/* Privacy meter */
+.meter {
+  position: relative;
+}
+.meter summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.meter summary::-webkit-details-marker {
+  display: none;
+}
+.meter summary strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.meter .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgb(63 214 184 / 0.6);
+  animation: pulse 2.4s ease-out infinite;
+}
+.meter.warn .dot {
+  background: var(--danger);
+  animation: none;
+}
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 8px rgb(63 214 184 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(63 214 184 / 0);
+  }
+}
+.meter-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(360px, 86vw);
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--raised);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.45);
+  font-size: 14px;
+  color: var(--muted);
+  z-index: 20;
+}
+.meter-pop p {
+  margin: 0 0 10px;
+}
+.meter-pop p:last-child {
+  margin: 0;
+}
+.meter-pop strong {
+  color: var(--text);
+}
+.meter-pop .fine {
+  color: var(--subtle);
+}
+@media (max-width: 560px) {
+  .bar .file {
+    display: none;
+  }
+}

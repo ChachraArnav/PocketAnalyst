@@ -5,6 +5,9 @@ import type { Insight } from "../lib/types";
 import { Ask } from "./Ask";
 import { Chart } from "./Chart";
 import { ResultTable } from "./ResultTable";
+import { Why } from "./Why";
+import { PrivacyMeter } from "./PrivacyMeter";
+import type { Profile } from "../lib/types";
 
 function Sql({ sql }: { sql: string }) {
   return (
@@ -36,7 +39,8 @@ function CountUp({ value }: { value: number }) {
   return <>{fmt(Math.round(reduce ? value : v))}</>;
 }
 
-function Card({ insight, i }: { insight: Insight; i: number }) {
+function Card({ insight, i, profile }: { insight: Insight; i: number; profile: Profile }) {
+  const [picked, setPicked] = useState<number | null>(null);
   const wide = insight.id === "trend";
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -58,8 +62,17 @@ function Card({ insight, i }: { insight: Insight; i: number }) {
       {insight.chart.kind === "table" ? (
         <ResultTable rows={insight.chart.rows} columns={insight.chart.columns} />
       ) : (
-        <Chart spec={insight.chart} height={wide ? 360 : 300} label={`${insight.title} ${insight.note}`} />
+        <Chart
+          spec={insight.chart}
+          height={wide ? 360 : 300}
+          label={`${insight.title} ${insight.note}`}
+          onPick={insight.drill ? (k) => k > 0 && setPicked(k) : undefined}
+          picked={picked}
+        />
       )}
+      {insight.drill && insight.chart.kind === "line" ? (
+        <Why drill={insight.drill} profile={profile} labels={insight.chart.x} picked={picked} onPick={setPicked} />
+      ) : null}
       <Sql sql={insight.sql} />
     </article>
   );
@@ -83,6 +96,7 @@ export function Report({ data, onReset }: { data: Loaded; onReset: () => void })
         <span className="file" title={data.name}>
           {data.name}
         </span>
+        <PrivacyMeter />
         <button type="button" className="ghost" onClick={onReset}>
           Open another file
         </button>
@@ -131,7 +145,7 @@ export function Report({ data, onReset }: { data: Loaded; onReset: () => void })
         {tab === "insights" ? (
           <section className="cards" aria-label="Findings">
             {data.insights.length ? (
-              data.insights.map((ins, i) => <Card key={ins.id} insight={ins} i={i} />)
+              data.insights.map((ins, i) => <Card key={ins.id} insight={ins} i={i} profile={p} />)
             ) : (
               <p className="empty">No charts fit this file automatically. Ask a question above instead.</p>
             )}

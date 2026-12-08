@@ -91,6 +91,7 @@ FROM data WHERE ${q(time.name)} IS NOT NULL GROUP BY 1, 2 ORDER BY 1`;
       note: `${label(m.name)} by ${label(cat.name)}, per ${grain}, ${periodLabel(periods[0], grain)} to ${periodLabel(periods.at(-1), grain)}.`,
       chart: { kind: "line", x: periods.map((x) => periodLabel(x, grain)), series, yLabel: label(m.name) },
       sql,
+      drill: { time: time.name, grain, measure: m.name, agg: "sum", periods },
     };
   }
 
@@ -123,6 +124,7 @@ FROM data WHERE ${q(time.name)} IS NOT NULL GROUP BY 1 ORDER BY 1`;
     note: `Per ${grain}. From the first ${grain} to the last it ${change >= 0 ? "rose" : "fell"} ${pct(Math.abs(change))}.`,
     chart: { kind: "line", x: rows.map((r) => periodLabel(r.period, grain)), series: [{ name: label(m.name), values }], yLabel: what },
     sql,
+    drill: { time: time.name, grain, measure: m.name, agg, periods: rows.map((r) => String(r.period)) },
   };
 }
 

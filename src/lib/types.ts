@@ -35,6 +35,16 @@ export type ChartSpec =
   | { kind: "heatmap"; labels: string[]; matrix: number[][] }
   | { kind: "table"; columns: string[]; rows: Row[] };
 
+/** What a trend line was built from, so a point on it can be explained. */
+export interface Drill {
+  time: string;
+  grain: "day" | "month" | "year";
+  measure: string;
+  agg: "sum" | "avg";
+  /** Period starts as YYYY-MM-DD, in the same order as the chart's x axis. */
+  periods: string[];
+}
+
 export interface Insight {
   id: string;
   /** The finding itself, in plain English, with numbers from the query. */
@@ -44,4 +54,5 @@ export interface Insight {
   chart: ChartSpec;
   /** The exact SQL that produced the numbers, shown on request. */
   sql: string;
+  drill?: Drill;
 }
