@@ -1184,3 +1184,91 @@ tr:last-child td {
     display: none;
   }
 }
+
+/* Fix my data */
+.ghost.small {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.ghost:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.health {
+  margin: 0 0 28px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.health.has {
+  border-color: rgb(231 102 36 / 0.45);
+  background: linear-gradient(180deg, rgb(231 102 36 / 0.07), transparent 120px), var(--surface);
+}
+.health-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.health h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+.health-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.health-done {
+  color: var(--accent);
+  font-size: 14px;
+}
+.health-sub,
+.health-error {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.health-error {
+  color: var(--danger);
+}
+.issues {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.issues li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.issue-text p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 72ch;
+}
+.issue-ex span {
+  color: var(--text);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+.issues .sql {
+  margin-top: 6px;
+}
+@media (max-width: 560px) {
+  .issues li {
+    flex-direction: column;
+  }
+}

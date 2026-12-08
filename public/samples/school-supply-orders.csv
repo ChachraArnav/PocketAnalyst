@@ -1,0 +1,407 @@
+order_date,region,product,units,amount,channel
+01/01/2025,West,Planners,28,$336.00,Store
+01/01/2025,West,Desk lamps,21,$504.00,Store
+01/01/2025,East,Notebooks,10,$45.00,Online
+01/02/2025,West,Backpacks,16,$608.00,
+01/02/2025,South,Desk lamps,13,$312.00, 
+01/03/2025,EAST,Planners,5,$60.00,Online
+01/03/2025,North,Desk lamps,16,$384.00, 
+01/03/2025,North,Notebooks,7,$31.50, 
+01/06/2025,North,Backpacks,7,$266.00,Store
+01/06/2025,West,Desk lamps,15,$360.00,Store
+01/06/2025,West ,Backpacks,27,"$1,026.00", 
+01/07/2025,South,Pens,11,$13.75,
+01/08/2025,West,Backpacks,15,$570.00,Store
+01/08/2025,West ,Planners,3,$36.00, 
+01/10/2025,North,Pens,4,$5.00,Online
+01/11/2025,South,Planners,12,$144.00,Online
+01/12/2025,South,Planners,16,$192.00,Online
+01/12/2025,East,Planners,13,$156.00,Store
+01/12/2025,EAST,Planners,15,$180.00,
+01/13/2025,East,Notebooks,14,$63.00,Store
+01/13/2025,EAST,Desk lamps,8,$192.00,Store
+01/14/2025,West,Notebooks,23,$103.50,
+01/14/2025,North,Backpacks,17,$646.00,Store
+01/15/2025,North,Planners,16,$192.00,Store
+01/15/2025,South,Planners,3,$36.00, 
+01/15/2025, West,Desk lamps,21,$504.00,
+01/18/2025,EAST,Desk lamps,7,$168.00, 
+01/18/2025,West,Notebooks,19,$85.50,Store
+01/19/2025,west,Planners,1,$12.00,Online
+01/21/2025,West,Planners,15,$180.00,Store
+01/22/2025,North,Planners,20,$240.00, 
+01/23/2025,North,Backpacks,15,$570.00,Store
+01/23/2025,East,Notebooks,6,$27.00,Store
+01/24/2025,North,Planners,13,$156.00, 
+01/25/2025,North,Pens,17,$21.25,Store
+01/25/2025,North,Desk lamps,14,$336.00,Online
+01/26/2025,East,Planners,13,$156.00,Store
+01/27/2025,North,Pens,6,$7.50,Store
+01/28/2025,South,Notebooks,12,$54.00,Online
+01/29/2025,North,Planners,14,$168.00,
+01/30/2025,East,Notebooks,11,$49.50,Online
+01/30/2025,South,Pens,6,$7.50,
+01/30/2025,North,Desk lamps,13,$312.00,Store
+02/01/2025,North,Desk lamps,10,$240.00,Store
+02/02/2025,East,Planners,10,$120.00,Store
+02/02/2025,South,Notebooks,11,$49.50,Online
+02/03/2025,South,Notebooks,7,$31.50,Store
+02/05/2025,West,Desk lamps,11,$264.00,Online
+02/06/2025,North,Notebooks,20,$90.00, 
+02/06/2025,West,Pens,22,$27.50,Store
+02/08/2025,North,Pens,8,$10.00,Online
+02/09/2025,South,Backpacks,12,$456.00,Store
+02/09/2025,East,Backpacks,5,$190.00, 
+02/09/2025,East,Notebooks,7,$31.50,Online
+02/10/2025,West,Desk lamps,13,$312.00,Store
+02/10/2025,West,Desk lamps,17,$408.00,Store
+02/11/2025,North,Backpacks,4,$152.00,
+02/11/2025,East,Planners,6,$72.00,Store
+02/11/2025,North,Backpacks,12,$456.00,Store
+02/11/2025,East,Notebooks,8,$36.00,Store
+02/13/2025, West,Notebooks,6,$27.00,
+02/13/2025,south,Notebooks,11,$49.50, 
+02/13/2025,South,Pens,6,$7.50,Store
+02/14/2025,South,Pens,16,$20.00, 
+02/14/2025,South,Notebooks,12,$54.00,Store
+02/14/2025,South,Notebooks,9,$40.50,
+02/15/2025,North,Pens,12,$15.00,Store
+02/15/2025,East,Pens,12,$15.00,
+02/17/2025,North,Desk lamps,14,$336.00,Online
+02/17/2025,West,Desk lamps,16,$384.00,Store
+02/18/2025,South,Pens,12,$15.00,Online
+02/19/2025,West,Backpacks,12,$456.00,Online
+02/20/2025,West,Planners,18,$216.00, 
+02/21/2025,North,Notebooks,15,$67.50,Store
+02/21/2025,East,Notebooks,18,$81.00,Store
+02/22/2025,East,Planners,10,$120.00, 
+02/23/2025,West,Notebooks,16,$72.00,Store
+02/24/2025,North,Backpacks,13,$494.00,Store
+02/24/2025,West,Pens,23,$28.75,Store
+02/25/2025,East,Desk lamps,1,$24.00,Online
+02/25/2025,South,Notebooks,5,$22.50,Online
+02/25/2025,EAST,Pens,10,$12.50,Store
+02/27/2025,West,Backpacks,23,$874.00,Store
+03/02/2025,South,Planners,12,$144.00,Store
+03/03/2025,East,Backpacks,12,$456.00,Store
+03/03/2025,East,Notebooks,14,$63.00,
+03/03/2025,West,Planners,22,$264.00,Store
+03/04/2025,South,Notebooks,9,$40.50,Store
+03/04/2025,East,Notebooks,14,$63.00, 
+03/05/2025,East,Planners,14,$168.00,Online
+03/05/2025,East,Backpacks,14,$532.00,Online
+03/06/2025,West,Backpacks,2,$76.00,
+03/07/2025,North,Desk lamps,11,$264.00,Online
+03/09/2025,North,Backpacks,12,$456.00,Online
+03/12/2025,South,Backpacks,8,$304.00,
+03/15/2025,West,Planners,15,$180.00,Store
+03/15/2025,West,Backpacks,6,$228.00, 
+03/15/2025,North,Desk lamps,14,$336.00,
+03/16/2025,South,Planners,13,$156.00,Store
+03/17/2025,West,Backpacks,30,"$1,140.00",Store
+03/17/2025,South,Pens,11,$13.75,Online
+03/20/2025,North,Notebooks,15,$67.50,Online
+03/21/2025,East,Backpacks,11,$418.00, 
+03/25/2025,West,Notebooks,24,$108.00, 
+03/26/2025,west,Pens,34,$42.50,Store
+03/27/2025,North,Backpacks,6,$228.00,Store
+03/29/2025,EAST,Pens,6,$7.50,
+03/29/2025,South,Backpacks,9,$342.00,Store
+03/31/2025,West,Backpacks,15,$570.00,Store
+04/03/2025,North,Planners,15,$180.00,Store
+04/03/2025,East,Pens,18,$22.50, 
+04/04/2025,West,Notebooks,8,$36.00,Store
+04/05/2025,south,Backpacks,17,$646.00,Online
+04/06/2025,North,Desk lamps,13,$312.00,Store
+04/07/2025,South,Backpacks,17,$646.00, 
+04/08/2025,South,Notebooks,13,$58.50, 
+04/10/2025,West,Backpacks,12,$456.00, 
+04/10/2025,west,Notebooks,29,$130.50,Store
+04/15/2025,West ,Desk lamps,13,$312.00,Store
+04/16/2025,South,Desk lamps,5,$120.00,Store
+04/17/2025,West,Desk lamps,16,$384.00,Store
+04/17/2025,North,Pens,16,$20.00,Store
+04/17/2025,South,Pens,17,$21.25, 
+04/18/2025,East,Notebooks,11,$49.50, 
+04/19/2025,East,Desk lamps,19,$456.00,Online
+04/20/2025,South,Backpacks,18,$684.00,Store
+04/24/2025,North,Backpacks,8,$304.00,Online
+04/24/2025,EAST,Backpacks,17,$646.00,Online
+04/26/2025,West,Notebooks,27,$121.50,Store
+04/26/2025,East,Backpacks,14,$532.00, 
+04/28/2025,East,Notebooks,7,$31.50,Online
+04/29/2025,East,Pens,1,$1.25,Store
+04/29/2025,South,Desk lamps,9,$216.00,
+04/29/2025,East,Pens,8,$10.00, 
+04/30/2025,East,Planners,14,$168.00, 
+05/01/2025,EAST,Desk lamps,13,$312.00,
+05/01/2025,East,Planners,15,$180.00,Store
+05/02/2025,East,Notebooks,12,$54.00, 
+05/02/2025,West,Desk lamps,19,$456.00,Store
+05/03/2025,South,Pens,1,$1.25,Store
+05/03/2025,East,Notebooks,15,$67.50,
+05/05/2025,South,Planners,20,$240.00,
+05/05/2025,west,Pens,15,$18.75,Online
+05/06/2025,North,Desk lamps,5,$120.00,Store
+05/07/2025,South,Desk lamps,13,$312.00, 
+05/07/2025,South,Pens,15,$18.75, 
+05/08/2025,West,Pens,18,$22.50,
+05/08/2025,South,Backpacks,6,$228.00,Online
+05/08/2025,South,Notebooks,13,$58.50,Store
+05/09/2025,West,Backpacks,11,$418.00,Store
+05/10/2025,North,Planners,21,$252.00,Online
+05/11/2025,West,Desk lamps,8,$192.00,Store
+05/13/2025,East,Backpacks,11,$418.00,
+05/13/2025,South,Notebooks,15,$67.50,
+05/14/2025,West,Pens,18,$22.50,Online
+05/14/2025,East,Pens,15,$18.75,Store
+05/14/2025,East,Pens,5,$6.25,Store
+05/14/2025,West,Planners,18,$216.00,
+05/15/2025, West,Backpacks,12,$456.00,
+05/15/2025,North,Notebooks,12,$54.00,Store
+05/16/2025,West,Backpacks,24,$912.00,Store
+05/17/2025,South,Pens,13,$16.25,
+05/19/2025,East,Backpacks,6,$228.00, 
+05/20/2025,North,Notebooks,13,$58.50, 
+05/22/2025,West,Desk lamps,20,$480.00,Store
+05/24/2025,North,Backpacks,13,$494.00,Store
+05/24/2025,west,Planners,7,$84.00,Store
+05/24/2025,south,Planners,12,$144.00, 
+05/24/2025,West ,Pens,11,$13.75,Store
+05/26/2025,East,Notebooks,15,$67.50,Store
+05/28/2025,West ,Pens,16,$20.00,
+05/28/2025,East,Pens,25,$31.25,Online
+05/28/2025,South,Planners,12,$144.00, 
+05/28/2025,North,Desk lamps,18,$432.00, 
+05/30/2025,west,Backpacks,17,$646.00,
+06/02/2025,West,Planners,25,$300.00,Online
+06/02/2025,South,Notebooks,10,$45.00,Store
+06/04/2025,East,Notebooks,15,$67.50,
+06/04/2025,East,Backpacks,18,$684.00, 
+06/05/2025,South,Planners,27,$324.00,
+06/08/2025,West,Desk lamps,5,$120.00,Store
+06/09/2025,North,Notebooks,7,$31.50,Store
+06/09/2025,East,Desk lamps,8,$192.00, 
+06/09/2025,North,Notebooks,23,$103.50,Store
+06/11/2025,East,Pens,10,$12.50,
+06/11/2025,West,Desk lamps,26,$624.00,Store
+06/13/2025,East,Planners,14,$168.00,Store
+06/14/2025,South,Planners,11,$132.00,Online
+06/14/2025,North,Pens,8,$10.00, 
+06/15/2025,East,Notebooks,17,$76.50,Store
+06/15/2025,EAST,Pens,24,$30.00,Store
+06/15/2025,North,Notebooks,8,$36.00,
+06/15/2025,East,Pens,21,$26.25,
+06/16/2025,South,Notebooks,15,$67.50, 
+06/17/2025,West,Pens,11,$13.75,Online
+06/17/2025,East,Backpacks,8,$304.00, 
+06/25/2025, West,Backpacks,29,"$1,102.00", 
+06/26/2025,South,Backpacks,20,$760.00,
+06/28/2025,North,Pens,7,$8.75,
+06/28/2025,North,Notebooks,16,$72.00,Store
+06/28/2025,South,Desk lamps,1,$24.00, 
+06/29/2025,North,Desk lamps,15,$360.00,
+06/29/2025,North,Notebooks,16,$72.00,Store
+06/30/2025,East,Pens,10,$12.50,Store
+07/01/2025,East,Desk lamps,6,$144.00,Store
+07/02/2025,West,Desk lamps,15,$360.00,
+07/03/2025,west,Notebooks,21,$94.50, 
+07/05/2025,East,Desk lamps,3,$72.00,
+07/06/2025,south,Pens,15,$18.75,Online
+07/06/2025,South,Pens,18,$22.50,
+07/06/2025,west,Planners,15,$180.00,Online
+07/07/2025,West,Planners,19,$228.00, 
+07/07/2025,East,Notebooks,14,$63.00,Store
+07/08/2025,East,Planners,1,$12.00,Store
+07/10/2025,West,Planners,30,$360.00,Store
+07/10/2025,West ,Pens,13,$16.25,Store
+07/10/2025,North,Backpacks,7,$266.00,Online
+07/11/2025,South,Planners,13,$156.00,
+07/12/2025,West,Notebooks,5,$22.50,Store
+07/12/2025,East,Backpacks,8,$304.00,Online
+07/14/2025,South,Planners,2,$24.00,Store
+07/16/2025,North,Backpacks,10,$380.00,Store
+07/18/2025,south,Desk lamps,10,$240.00,Store
+07/18/2025,South,Pens,13,$16.25,Online
+07/19/2025,South,Planners,9,$108.00,Online
+07/22/2025,East,Notebooks,11,$49.50,Store
+07/23/2025,North,Backpacks,9,$342.00,Online
+07/26/2025,EAST,Backpacks,15,$570.00,
+07/27/2025,North,Pens,19,$23.75,Online
+07/27/2025,East,Planners,19,$228.00,
+07/28/2025,North,Notebooks,14,$63.00, 
+08/02/2025,North,Planners,31,$372.00,
+08/03/2025,East,Pens,13,$16.25,Store
+08/03/2025, West,Notebooks,30,$135.00,Store
+08/04/2025,West,Notebooks,20,$90.00, 
+08/04/2025,North,Pens,13,$16.25,Online
+08/04/2025,North,Notebooks,19,$85.50,Store
+08/04/2025,South,Notebooks,14,$63.00,Store
+08/04/2025,South,Desk lamps,11,$264.00,Online
+08/05/2025,West,Desk lamps,17,$408.00, 
+08/05/2025,South,Planners,25,$300.00,Store
+08/07/2025,East,Pens,15,$18.75,Online
+08/09/2025,south,Pens,23,$28.75,Store
+08/12/2025,East,Backpacks,21,$798.00, 
+08/12/2025,West,Notebooks,7,$31.50, 
+08/12/2025,North,Planners,28,$336.00,Store
+08/13/2025,South,Pens,9,$11.25,Online
+08/14/2025,North,Notebooks,20,$90.00, 
+08/15/2025,East,Backpacks,15,$570.00, 
+08/15/2025,West,Planners,17,$204.00,Store
+08/17/2025,West,Desk lamps,11,$264.00,Online
+08/19/2025,North,Pens,13,$16.25, 
+08/20/2025,West,Planners,21,$252.00,Online
+08/20/2025,East,Pens,11,$13.75,Store
+08/22/2025,West,Planners,15,$180.00, 
+08/23/2025,East,Desk lamps,14,$336.00,
+08/24/2025,EAST,Notebooks,17,$76.50, 
+08/24/2025,North,Planners,23,$276.00,Store
+08/25/2025,East,Pens,9,$11.25,
+08/26/2025,South,Notebooks,29,$130.50,Store
+08/27/2025,South,Pens,14,$17.50,Store
+08/27/2025,West,Desk lamps,16,$384.00,Store
+08/28/2025,North,Pens,17,$21.25,
+08/29/2025,South,Notebooks,14,$63.00,Online
+08/31/2025,East,Notebooks,11,$49.50,
+08/31/2025,East,Backpacks,25,$950.00,
+09/01/2025,East,Backpacks,25,$950.00,Online
+09/01/2025,East,Pens,10,$12.50,
+09/01/2025,West,Backpacks,15,$570.00,
+09/01/2025,South,Notebooks,9,$40.50,
+09/02/2025,west,Backpacks,21,$798.00,Online
+09/02/2025,North,Backpacks,13,$494.00,Store
+09/04/2025,South,Pens,15,$18.75,
+09/04/2025,West,Backpacks,1,$38.00,Store
+09/06/2025,West,Planners,22,$264.00,Store
+09/07/2025,South,Backpacks,13,$494.00,Online
+09/07/2025,East,Pens,24,$30.00,Store
+09/07/2025,South,Planners,23,$276.00, 
+09/09/2025,South,Notebooks,22,$99.00,Online
+09/10/2025, West,Pens,16,$20.00,
+09/11/2025,East,Desk lamps,2,$48.00,Online
+09/12/2025,North,Backpacks,11,$418.00,
+09/13/2025,North,Backpacks,25,$950.00,Store
+09/13/2025,East,Desk lamps,13,$312.00,Online
+09/14/2025,East,Notebooks,18,$81.00,Store
+09/14/2025,North,Pens,11,$13.75,Online
+09/15/2025,North,Backpacks,26,$988.00,Store
+09/17/2025,South,Notebooks,8,$36.00, 
+09/17/2025,North,Pens,6,$7.50,Store
+09/18/2025,South,Planners,16,$192.00, 
+09/20/2025,West,Pens,18,$22.50, 
+09/20/2025,South,Desk lamps,12,$288.00,Online
+09/21/2025,East,Desk lamps,7,$168.00, 
+09/23/2025,North,Backpacks,17,$646.00,Store
+09/23/2025,South,Notebooks,33,$148.50,
+09/23/2025,North,Planners,31,$372.00,Store
+09/24/2025,West,Notebooks,24,$108.00,Store
+09/25/2025,North,Pens,11,$13.75,Online
+09/25/2025,North,Planners,20,$240.00,Online
+09/25/2025,East,Notebooks,17,$76.50,Store
+09/26/2025,West,Planners,32,$384.00,Store
+09/28/2025,East,Planners,24,$288.00,
+09/29/2025,West,Backpacks,38,"$1,444.00", 
+09/30/2025,North,Planners,27,$324.00,Store
+09/30/2025,East,Notebooks,28,$126.00, 
+10/01/2025,North,Backpacks,12,$456.00,Store
+10/01/2025,South,Pens,8,$10.00,Store
+10/01/2025,East,Backpacks,9,$342.00, 
+10/06/2025,North,Notebooks,15,$67.50,Online
+10/06/2025,South,Planners,13,$156.00,Online
+10/07/2025,East,Pens,15,$18.75,
+10/09/2025,East,Backpacks,22,$836.00,
+10/10/2025,west,Pens,15,$18.75,Store
+10/10/2025,East,Planners,7,$84.00,
+10/10/2025,West,Backpacks,14,$532.00,
+10/11/2025,South,Notebooks,10,$45.00,Online
+10/11/2025,South,Pens,13,$16.25,Store
+10/12/2025,West,Planners,8,$96.00,Online
+10/12/2025,West,Pens,20,$25.00, 
+10/12/2025,South,Notebooks,14,$63.00,
+10/14/2025, West,Notebooks,15,$67.50,Online
+10/14/2025,East,Pens,2,$2.50,
+10/17/2025,East,Notebooks,8,$36.00,
+10/17/2025,North,Pens,7,$8.75, 
+10/18/2025,East,Desk lamps,11,$264.00,Store
+10/18/2025,North,Planners,11,$132.00,Store
+10/20/2025,South,Notebooks,15,$67.50,Store
+10/21/2025,North,Backpacks,6,$228.00,
+10/23/2025,South,Notebooks,9,$40.50,
+10/24/2025,West,Planners,15,$180.00,
+10/26/2025,West,Pens,20,$25.00,Online
+10/27/2025,South,Pens,6,$7.50,
+10/28/2025,West,Backpacks,15,$570.00, 
+10/28/2025,West,Notebooks,27,$121.50,
+10/29/2025,South,Notebooks,9,$40.50,
+10/30/2025,North,Desk lamps,14,$336.00,Online
+11/01/2025,East,Notebooks,13,$58.50,Store
+11/05/2025,South,Notebooks,13,$58.50,Store
+11/07/2025,East,Desk lamps,14,$336.00, 
+11/08/2025,West,Pens,19,$23.75,Store
+11/10/2025,East,Notebooks,8,$36.00,Store
+11/10/2025,East,Pens,8,$10.00,Online
+11/10/2025,South,Backpacks,16,$608.00,Store
+11/11/2025,south,Backpacks,7,$266.00,Online
+11/14/2025,North,Desk lamps,10,$240.00,Online
+11/14/2025,South,Planners,7,$84.00,
+11/15/2025,East,Notebooks,11,$49.50,Store
+11/15/2025,East,Pens,11,$13.75,Store
+11/16/2025,West,Backpacks,17,$646.00,Online
+11/16/2025,South,Pens,1,$1.25,Online
+11/17/2025,West,Desk lamps,16,$384.00,
+11/18/2025,South,Planners,4,$48.00,Store
+11/18/2025,North,Backpacks,16,$608.00, 
+11/18/2025,North,Desk lamps,4,$96.00,
+11/18/2025,South,Backpacks,13,$494.00,Online
+11/18/2025,West,Backpacks,14,$532.00,Online
+11/18/2025,North,Notebooks,15,$67.50,Store
+11/18/2025,West,Backpacks,27,"$1,026.00",Online
+11/19/2025,East,Notebooks,20,$90.00, 
+11/20/2025,West,Notebooks,18,$81.00, 
+11/22/2025,South,Planners,15,$180.00,
+11/24/2025,East,Planners,16,$192.00,Store
+11/24/2025,south,Desk lamps,11,$264.00,Store
+11/25/2025,East,Pens,7,$8.75,
+11/26/2025,East,Desk lamps,12,$288.00,Store
+11/29/2025,West,Pens,3,$3.75,Store
+11/30/2025,North,Notebooks,15,$67.50,Store
+12/01/2025,South,Notebooks,11,$49.50,Online
+12/02/2025,North,Desk lamps,7,$168.00,
+12/02/2025,South,Backpacks,14,$532.00,Store
+12/03/2025,North,Notebooks,7,$31.50,Online
+12/03/2025,west,Notebooks,22,$99.00, 
+12/04/2025,South,Planners,13,$156.00,
+12/05/2025,West,Pens,12,$15.00,Store
+12/05/2025,North,Backpacks,10,$380.00, 
+12/06/2025,South,Planners,9,$108.00,Store
+12/06/2025,East,Desk lamps,13,$312.00,Online
+12/07/2025,West,Backpacks,13,$494.00,Store
+12/07/2025,North,Notebooks,14,$63.00, 
+12/08/2025,South,Pens,10,$12.50,Online
+12/09/2025,North,Pens,7,$8.75,Store
+12/09/2025,South,Backpacks,18,$684.00,Store
+12/10/2025,North,Backpacks,16,$608.00,Online
+12/11/2025,West,Backpacks,23,$874.00, 
+12/12/2025,South,Planners,19,$228.00,Store
+12/13/2025,West,Notebooks,9,$40.50,
+12/15/2025,South,Pens,13,$16.25,
+12/17/2025,South,Notebooks,22,$99.00, 
+12/18/2025,East,Desk lamps,7,$168.00,Store
+12/18/2025,North,Pens,17,$21.25,Store
+12/19/2025,West,Planners,19,$228.00,Store
+12/20/2025,West,Planners,11,$132.00,Online
+12/21/2025,East,Backpacks,12,$456.00,Store
+12/21/2025,West,Notebooks,15,$67.50,Online
+12/27/2025,North,Desk lamps,11,$264.00,
+12/28/2025,South,Desk lamps,10,$240.00,Store
+12/28/2025,south,Pens,7,$8.75,Store
+12/30/2025,North,Planners,16,$192.00,Store
+12/31/2025,West,Planners,27,$324.00,
+12/31/2025,South,Notebooks,2,$9.00,Store
+11/17/2025,West,Desk lamps,16,$384.00,
+12/27/2025,North,Desk lamps,11,$264.00,
+09/24/2025,West,Notebooks,24,$108.00,Store
+05/24/2025,North,Backpacks,13,$494.00,Store
+02/21/2025,North,Notebooks,15,$67.50,Store
+11/30/2025,North,Notebooks,15,$67.50,Store

@@ -9,6 +9,7 @@ import { EXAMPLE_QUESTION, useSample } from "./story/useSample";
 
 const SAMPLES = [
   { file: "seattle-weather.csv", title: "Seattle weather", detail: "Daily, 2012 to 2015. NOAA." },
+  { file: "school-supply-orders.csv", title: "Messy orders", detail: "Made-up sales with typical mistakes to fix." },
   { file: "iowa-electricity.csv", title: "Iowa electricity", detail: "Generation by source, 2001 to 2017. EIA." },
   { file: "us-employment.csv", title: "U.S. jobs", detail: "Monthly employment by sector, 2006 to 2015. BLS." },
 ];

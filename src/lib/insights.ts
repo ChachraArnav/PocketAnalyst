@@ -224,7 +224,7 @@ async function relationships(db: Db, p: Profile): Promise<Insight[]> {
     const a = cols[i].name,
       b = cols[j].name,
       v = r[best] as number;
-    const sql = `SELECT ${q(a)} AS x, ${q(b)} AS y FROM data WHERE ${q(a)} IS NOT NULL AND ${q(b)} IS NOT NULL USING SAMPLE 1500 ROWS`;
+    const sql = `SELECT ${q(a)} AS x, ${q(b)} AS y FROM data WHERE ${q(a)} IS NOT NULL AND ${q(b)} IS NOT NULL USING SAMPLE reservoir(1500 ROWS) REPEATABLE (42)`;
     const rows = await db.query(sql);
     out.push({
       id: "relationship",

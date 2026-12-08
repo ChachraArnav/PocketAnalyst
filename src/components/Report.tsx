@@ -7,6 +7,7 @@ import { Chart } from "./Chart";
 import { ResultTable } from "./ResultTable";
 import { Why } from "./Why";
 import { PrivacyMeter } from "./PrivacyMeter";
+import { Health } from "./Health";
 import type { Profile } from "../lib/types";
 
 function Sql({ sql }: { sql: string }) {
@@ -80,7 +81,7 @@ function Card({ insight, i, profile }: { insight: Insight; i: number; profile: P
 
 const KIND_LABEL = { number: "Number", time: "Date", category: "Category", text: "Text" } as const;
 
-export function Report({ data, onReset }: { data: Loaded; onReset: () => void }) {
+export function Report({ data, onReset, onChanged }: { data: Loaded; onReset: () => void; onChanged: () => Promise<void> }) {
   const { profile: p } = data;
   const [tab, setTab] = useState<"insights" | "data">("insights");
   const time = p.columns.find((c) => c.kind === "time");
@@ -130,6 +131,8 @@ export function Report({ data, onReset }: { data: Loaded; onReset: () => void })
             </div>
           </dl>
         </section>
+
+        <Health issues={data.issues} onChanged={onChanged} />
 
         <Ask data={data} />
 
