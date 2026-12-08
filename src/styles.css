@@ -1272,3 +1272,54 @@ tr:last-child td {
     flex-direction: column;
   }
 }
+
+/* Two-file join */
+.join {
+  margin: 0 0 20px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  background: linear-gradient(180deg, rgb(63 214 184 / 0.07), transparent 120px), var(--surface);
+}
+.join h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.join-sub {
+  color: var(--muted);
+  margin: 10px 0 0;
+  max-width: 72ch;
+}
+.join-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 12px;
+}
+.join-row select {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  max-width: 100%;
+}
+.join-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.bar {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+@media (max-width: 560px) {
+  .bar .ghost {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+}

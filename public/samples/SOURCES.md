@@ -9,3 +9,12 @@ All three are U.S. government works (public domain), as packaged in
   megawatt-hours, 2001 to 2017. U.S. Energy Information Administration.
 - `us-employment.csv`: monthly U.S. employment by sector, in thousands, seasonally adjusted,
   2006 to 2015. U.S. Bureau of Labor Statistics.
+
+## Made-up samples
+
+These two files are invented for the demo. They are not real sales or real people.
+
+- `school-supply-orders.csv`: 406 made-up orders with typical mistakes left in on purpose
+  (duplicate rows, spelling variants, amounts stored as text, blank cells).
+- `region-targets.csv`: a made-up lookup table of regional managers and targets, for trying
+  the two-file join with the orders file.

@@ -47,14 +47,14 @@ export const ACCEPTED = Object.keys(READERS).map((x) => `.${x}`).join(",");
  * the file picker straight into DuckDB in this tab. Excel files need DuckDB's
  * excel extension, which DuckDB fetches the first time.
  */
-export async function loadFile(name: string, bytes: Uint8Array): Promise<void> {
+export async function loadFile(name: string, bytes: Uint8Array, table = "data"): Promise<void> {
   const ext = name.split(".").pop()?.toLowerCase() ?? "";
   const reader = READERS[ext];
   if (!reader) throw new Error(`Pocket Analyst reads ${ACCEPTED.replace(/,/g, ", ")} files. This one is .${ext}.`);
   const { db, conn } = await start();
-  const safe = `input.${ext}`;
+  const safe = `${table}-input.${ext}`;
   await db.dropFile(safe).catch(() => undefined);
   await db.registerFileBuffer(safe, bytes);
   if (ext === "xlsx") await conn.query("INSTALL excel; LOAD excel;");
-  await conn.query(`CREATE OR REPLACE TABLE data AS SELECT * FROM ${reader(safe)}`);
+  await conn.query(`CREATE OR REPLACE TABLE ${table} AS SELECT * FROM ${reader(safe)}`);
 }

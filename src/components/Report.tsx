@@ -8,6 +8,9 @@ import { ResultTable } from "./ResultTable";
 import { Why } from "./Why";
 import { PrivacyMeter } from "./PrivacyMeter";
 import { Health } from "./Health";
+import { Join } from "./Join";
+import { ACCEPTED, browserDb, loadFile } from "../lib/db";
+import { download, reportHtml, tableCsv } from "../lib/exportReport";
 import type { Profile } from "../lib/types";
 
 function Sql({ sql }: { sql: string }) {
@@ -84,6 +87,26 @@ const KIND_LABEL = { number: "Number", time: "Date", category: "Category", text:
 export function Report({ data, onReset, onChanged }: { data: Loaded; onReset: () => void; onChanged: () => Promise<void> }) {
   const { profile: p } = data;
   const [tab, setTab] = useState<"insights" | "data">("insights");
+  const [adding, setAdding] = useState<string | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const addFile = async (f: File | undefined) => {
+    if (!f) return;
+    setNote(null);
+    try {
+      await loadFile(f.name, new Uint8Array(await f.arrayBuffer()), "extra");
+      setAdding(f.name);
+    } catch (e) {
+      setNote(e instanceof Error ? e.message : String(e));
+    }
+  };
+
+  const exportReport = async () => {
+    const csv = await tableCsv(browserDb, p.columns.map((c) => c.name));
+    const html = reportHtml({ name: data.name, profile: p, insights: data.insights, preview: data.preview, csv, when: new Date() });
+    download(html, `${data.name.replace(/\.[a-z]+$/i, "")} report.html`);
+  };
   const time = p.columns.find((c) => c.kind === "time");
   const missing = useMemo(() => p.columns.reduce((s, c) => s + c.nullPct, 0) / Math.max(1, p.columns.length), [p.columns]);
 
@@ -98,6 +121,13 @@ export function Report({ data, onReset, onChanged }: { data: Loaded; onReset: ()
           {data.name}
         </span>
         <PrivacyMeter />
+        <button type="button" className="ghost" onClick={() => fileRef.current?.click()}>
+          Add a file
+        </button>
+        <input ref={fileRef} type="file" accept={ACCEPTED} hidden onChange={(e) => void addFile(e.target.files?.[0]).finally(() => (e.target.value = ""))} />
+        <button type="button" className="ghost" onClick={() => void exportReport()}>
+          Save report
+        </button>
         <button type="button" className="ghost" onClick={onReset}>
           Open another file
         </button>
@@ -131,6 +161,19 @@ export function Report({ data, onReset, onChanged }: { data: Loaded; onReset: ()
             </div>
           </dl>
         </section>
+
+        {note ? <p className="health-error">{note}</p> : null}
+        {adding ? (
+          <Join
+            fileName={adding}
+            rows={p.rows}
+            onCancel={() => setAdding(null)}
+            onDone={async () => {
+              await onChanged();
+              setAdding(null);
+            }}
+          />
+        ) : null}
 
         <Health issues={data.issues} onChanged={onChanged} />
 
