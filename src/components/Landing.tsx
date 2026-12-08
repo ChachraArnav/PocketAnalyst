@@ -1,11 +1,7 @@
-import { useRef, useState, type DragEvent } from "react";
+import { useCallback, useRef, useState, type DragEvent } from "react";
 import { ACCEPTED } from "../lib/db";
-import { fmt, label } from "../lib/format";
-import { Chart } from "./Chart";
-import { HeroCanvas } from "./story/HeroCanvas";
-import { Frame, Line, Scene } from "./story/Scene";
-import { Typed } from "./story/Typed";
-import { EXAMPLE_QUESTION, useSample } from "./story/useSample";
+import { Film } from "./hero/Film";
+import { PrivacyMeter } from "./PrivacyMeter";
 
 const SAMPLES = [
   { file: "seattle-weather.csv", title: "Seattle weather", detail: "Daily, 2012 to 2015. NOAA." },
@@ -13,10 +9,6 @@ const SAMPLES = [
   { file: "iowa-electricity.csv", title: "Iowa electricity", detail: "Generation by source, 2001 to 2017. EIA." },
   { file: "us-employment.csv", title: "U.S. jobs", detail: "Monthly employment by sector, 2006 to 2015. BLS." },
 ];
-
-const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
-
-const KIND = { number: "Number", time: "Date", category: "Category", text: "Text" } as const;
 
 type Busy = { name: string; step: string } | null;
 
@@ -75,7 +67,7 @@ function TryIt({ onOpen, busy, error }: { onOpen: (name: string, bytes: Uint8Arr
         </p>
       ) : null}
       <div className="samples">
-        <p>No file handy? Open a real public dataset:</p>
+        <p>No file handy? Open a sample:</p>
         <ul>
           {SAMPLES.map((s) => (
             <li key={s.file}>
@@ -91,232 +83,125 @@ function TryIt({ onOpen, busy, error }: { onOpen: (name: string, bytes: Uint8Arr
   );
 }
 
+const FEATURES = [
+  {
+    id: "fix",
+    title: "It fixes the mess first.",
+    body: "Duplicate rows, “West” next to “west ”, prices saved as text, blank cells. Pocket Analyst finds them as the file opens and fixes each in one click, with the SQL shown and an undo.",
+    shot: "/shots/fix.jpg",
+    alt: "A list of four problems found in an orders file, each with a Fix it button.",
+  },
+  {
+    id: "why",
+    title: "Then tells you why a number moved.",
+    body: "Click any point on a trend. It splits the change from the period before by every category in the file, exactly, so the parts add up to the total. Most tools stop at the chart.",
+    shot: "/shots/why.jpg",
+    alt: "A monthly temperature chart with one month selected and bars showing which kind of weather drove the change.",
+  },
+  {
+    id: "join",
+    title: "Two files? It joins them.",
+    body: "Add a second file and it finds the column they share, tells you how many rows match, and adds the new columns. Save the whole report as one HTML file that opens anywhere.",
+    shot: "/shots/join.jpg",
+    alt: "A panel suggesting to match two files on their region column, with 100% of rows matching.",
+  },
+  {
+    id: "private",
+    title: "And none of it leaves your computer.",
+    body: "The database and the AI model run inside this tab. A live meter counts every byte the page sends, so you can check for yourself. Plain-English questions need Chrome or Edge with WebGPU.",
+    shot: "/shots/meter.jpg",
+    alt: "The privacy meter open, reading 0 bytes sent.",
+  },
+];
+
 export function Landing({ onOpen, busy, error }: { onOpen: (name: string, bytes: Uint8Array) => void; busy: Busy; error?: string }) {
-  const sample = useSample();
-  const [hero, setHero] = useState(0);
-  const [finds, setFinds] = useState(-1);
-  const [asks, setAsks] = useState(-1);
-  const shown = sample?.insights.filter((i) => ["trend", "breakdown", "relationship"].includes(i.id)) ?? [];
-  const top = sample?.example.rows[0];
-  const bottom = sample?.example.rows.at(-1);
+  const [flat, setFlat] = useState(false);
   const goTry = () => document.getElementById("try")?.scrollIntoView({ behavior: "smooth" });
+  const fallback = useCallback(() => setFlat(true), []);
+  const cta = (
+    <div className="film-row">
+      <button type="button" className="primary big" onClick={goTry}>
+        Try it with your file
+      </button>
+    </div>
+  );
+
+  const captions = [
+    <>
+      <h1>
+        Drop a spreadsheet.
+        <span className="dim"> Get the story.</span>
+      </h1>
+      <p>Clean data, charts, and the reasons behind the numbers. All worked out in your browser, so your file never leaves your computer.</p>
+      <div className="film-row">
+        <button type="button" className="primary big" onClick={goTry}>
+          Try it with your file
+        </button>
+        <span className="film-hint">Scroll to watch it work</span>
+      </div>
+    </>,
+    <>
+      <h2>First, it fixes the mess.</h2>
+      <p>Duplicates, spelling variants and numbers stored as text, found and fixed in one click.</p>
+    </>,
+    <>
+      <h2>Then it finds what stands out.</h2>
+      <p>Seattle's average high, month by month. Every chart comes with the SQL behind it.</p>
+    </>,
+    <>
+      <h2>And tells you why it changed.</h2>
+      <p>Click a point on any trend and see which groups drove the rise or the fall.</p>
+    </>,
+    <>
+      <h2>
+        All in your browser.
+        <span className="dim"> 0 bytes sent.</span>
+      </h2>
+      {cta}
+    </>,
+  ];
 
   return (
-    <main className="story">
+    <main className="land">
       <header className="topbar">
         <span className="brand">
           <span className="logo" aria-hidden="true" />
           Pocket Analyst
         </span>
-        <button type="button" className="primary small" onClick={goTry}>
-          Try it free
-        </button>
+        <span className="topbar-end">
+          <PrivacyMeter />
+          <button type="button" className="primary small" onClick={goTry}>
+            Try it free
+          </button>
+        </span>
       </header>
 
-      {/* Hero: the cells of a spreadsheet become a chart, then a story. */}
-      <Scene screens={2.6} steps={3} className="hero" onStep={setHero}>
-        <HeroCanvas step={hero} />
-        <div className="hero-copy">
-          <h1>
-            <Line at={0}>Drop a spreadsheet.</Line>
-            <Line at={0} d={2} className="dim">
-              Get the story.
-            </Line>
-          </h1>
-          <p className="lede rise at-0" style={{ ["--d" as string]: 4 }}>
-            Pocket Analyst charts your data, points out what stands out and answers questions in plain English. All of it
-            runs in your browser.
-          </p>
-          <div className="cta rise at-0" style={{ ["--d" as string]: 6 }}>
-            <button type="button" className="primary big" onClick={goTry}>
-              Try it with your file
-            </button>
-            <span className="scroll-hint">or scroll to see how it works</span>
-          </div>
-          <ol className="hero-steps" aria-label="What happens to your file">
-            {["Your raw rows", "become the numbers that matter", "and the story behind them"].map((s, i) => (
-              <li key={s} className={hero >= i ? "on" : undefined}>
-                {s}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </Scene>
+      {flat ? (
+        <section className="flat-hero">
+          {captions[0]}
+          <img src="/shots/app.jpg" alt="The Pocket Analyst report for a Seattle weather file." width={1920} height={1200} />
+        </section>
+      ) : (
+        <Film captions={captions} onFallback={fallback} />
+      )}
 
-      {/* 1. It reads every column */}
-      <Scene id="reads" screens={2} steps={2} className="chapter">
-        <div className="chapter-grid">
-          <div>
-            <p className="eyebrow rise at-0">01 / Reads</p>
-            <h2>
-              <Line at={0}>It reads every</Line>
-              <Line at={0} d={1}>
-                column for you.
-              </Line>
-            </h2>
-            <p className="body rise at-0" style={{ ["--d" as string]: 3 }}>
-              Dates, numbers, categories, blanks. DuckDB, a full SQL database, loads your file inside this tab and works out
-              what each column is.
-            </p>
-            {sample ? (
-              <dl className="counters rise at-1">
-                <div>
-                  <dt>Rows</dt>
-                  <dd>{fmt(sample.profile.rows)}</dd>
-                </div>
-                <div>
-                  <dt>Columns</dt>
-                  <dd>{sample.profile.columns.length}</dd>
-                </div>
-                <div>
-                  <dt>Loaded in</dt>
-                  <dd>your browser</dd>
-                </div>
-              </dl>
-            ) : null}
-          </div>
-          <div className="sheet rise at-0" style={{ ["--d" as string]: 2 }}>
-            {sample ? (
-              <div className="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      {sample.profile.columns.map((c, i) => (
-                        <th key={c.name} scope="col">
-                          {c.name}
-                          <span className={`kind k-${c.kind} pop at-1`} style={{ ["--d" as string]: i }}>
-                            {KIND[c.kind]}
-                          </span>
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sample.rows.map((r, i) => (
-                      <tr key={i} className="rise at-0" style={{ ["--d" as string]: 3 + i }}>
-                        {sample.profile.columns.map((c) => {
-                          const v = r[c.name];
-                          return <td key={c.name}>{v instanceof Date ? v.toISOString().slice(0, 10) : String(v)}</td>;
-                        })}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <div className="skeleton" />
-            )}
-            <p className="caption">Seattle weather, 2012 to 2015 (NOAA). Loaded for real in this page.</p>
-          </div>
-        </div>
-      </Scene>
-
-      {/* 2. It finds what stands out: three real findings, one per step */}
-      <Scene id="finds" screens={3.4} steps={3} className="chapter" onStep={setFinds}>
-        <div className="finds-head">
-          <p className="eyebrow">02 / Finds</p>
-          <h2 className="small-h">It finds what stands out, and shows its work.</h2>
-        </div>
-        {shown.map((ins, i) => (
-          <Frame key={ins.id} a={i} b={i} className="find">
-            <h3>
-              <Line at={i}>{ins.title}</Line>
-            </h3>
-            <p className={`body rise at-${i}`} style={{ ["--d" as string]: 2 }}>
-              {ins.note}
-            </p>
-            <div className="find-chart">
-              {ins.chart.kind !== "table" && finds >= i ? <Chart key={`${ins.id}-${finds === i}`} spec={ins.chart} height={340} label={ins.title} /> : null}
+      <section className="features" aria-label="What it does">
+        {FEATURES.map((f) => (
+          <article key={f.id} className="feature">
+            <div className="feature-text">
+              <h2>{f.title}</h2>
+              <p>{f.body}</p>
             </div>
-            <pre className={`find-sql rise at-${i}`} style={{ ["--d" as string]: 5 }}>
-              <code>{ins.sql}</code>
-            </pre>
-          </Frame>
+            <figure>
+              <img src={f.shot} alt={f.alt} loading="lazy" />
+            </figure>
+          </article>
         ))}
-        {!sample ? <div className="skeleton tall" /> : null}
-      </Scene>
-
-      {/* 3. Ask in plain English */}
-      <Scene id="asks" screens={3} steps={3} className="chapter" onStep={setAsks}>
-        <div className="chapter-grid">
-          <div>
-            <p className="eyebrow rise at-0">03 / Asks</p>
-            <h2>
-              <Line at={0}>Ask it anything,</Line>
-              <Line at={0} d={1}>
-                in plain English.
-              </Line>
-            </h2>
-            <p className="body rise at-0" style={{ ["--d" as string]: 3 }}>
-              A small AI model running on your own graphics card turns your question into SQL. The query runs on your data and
-              the answer comes with the chart and the exact query, so you can check it.
-            </p>
-            <p className="caption rise at-0" style={{ ["--d" as string]: 4 }}>
-              Example. This question and query are written ahead of time for the demo; the numbers are computed live from the
-              sample. In the app, the AI writes both.
-            </p>
-          </div>
-          <div className="chat">
-            <p className="q">
-              <Typed text={EXAMPLE_QUESTION} active={asks >= 0} />
-            </p>
-            {sample ? (
-              <>
-                <pre className={`sql-typed rise at-1`}>
-                  <code>
-                    <Typed text={sample.example.sql} active={asks >= 1} speed={9} />
-                  </code>
-                </pre>
-                <div className="rise at-2">
-                  {top && bottom ? (
-                    <p className="answer-line">
-                      {cap(label(String(top.weather)))} days were the warmest, with an average high of {fmt(Number(top.avg_high))}°C.{" "}
-                      {cap(label(String(bottom.weather)))} days were the coldest, at {fmt(Number(bottom.avg_high))}°C.
-                    </p>
-                  ) : null}
-                  {asks >= 2 ? (
-                    <Chart
-                      key="ask"
-                      height={240}
-                      label="Average high by weather"
-                      spec={{ kind: "bar", categories: sample.example.rows.map((r) => String(r.weather)), values: sample.example.rows.map((r) => Number(r.avg_high)), valueLabel: "Average high (°C)" }}
-                    />
-                  ) : null}
-                </div>
-              </>
-            ) : null}
-          </div>
-        </div>
-      </Scene>
-
-      {/* 4. Private by design */}
-      <Scene id="private" screens={2} steps={2} className="chapter private">
-        <div className="private-inner">
-          <p className="eyebrow rise at-0">04 / Private</p>
-          <h2 className="huge">
-            <Line at={0}>0 bytes</Line>
-            <Line at={0} d={1} className="dim">
-              uploaded.
-            </Line>
-          </h2>
-          <ul className="facts">
-            {[
-              ["The database runs in this tab", "DuckDB compiled to WebAssembly. Your file goes from the picker into it, nowhere else."],
-              ["The AI runs on your graphics card", "Qwen2.5 Coder, an open model, through WebGPU. No API key, no server, no cost."],
-              ["Every number can be checked", "Each chart and answer comes with the SQL that produced it."],
-            ].map(([t, d], i) => (
-              <li key={t} className="rise at-1" style={{ ["--d" as string]: i * 2 }}>
-                <strong>{t}</strong>
-                <span>{d}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Scene>
+      </section>
 
       <TryIt onOpen={onOpen} busy={busy} error={error} />
       <footer className="foot">
-        Pocket Analyst by Arnav Chachra. Sample data: NOAA, EIA and BLS (public domain), via vega-datasets.
+        Pocket Analyst by Arnav Chachra. Sample data: NOAA, EIA and BLS (public domain), via vega-datasets; the orders and targets samples are made up.
       </footer>
     </main>
   );
