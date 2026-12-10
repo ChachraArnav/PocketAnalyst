@@ -40,7 +40,9 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
         onFallback?.();
         return;
       }
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      // Laptops with integrated graphics: render at up to 1.25x and drop to 1x if frames run slow.
+      let ratio = Math.min(devicePixelRatio, 1.25);
+      renderer.setPixelRatio(ratio);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       const scene = new THREE.Scene();
       scene.fog = new THREE.Fog("#050d0c", 7, 15);
@@ -82,7 +84,7 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
       dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
       const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: "#7fe7d2", size: 0.018, transparent: true, opacity: 0.55, depthWrite: false }));
       world.add(dust);
-      const mesh = new THREE.InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 2, 0.18), new THREE.MeshPhysicalMaterial({ roughness: 0.22, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.15 }), N);
+      const mesh = new THREE.InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 2, 0.18), new THREE.MeshStandardMaterial({ roughness: 0.25, metalness: 0.15 }), N);
       world.add(mesh);
 
       type Pose = { p: [number, number, number]; s: [number, number, number]; c: InstanceType<typeof THREE.Color>; r: number };
@@ -212,7 +214,8 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
       ro.observe(cv);
       resize();
 
-      let lastT = 0;
+      let lastT = 0,
+        slow = 0;
       const tick = (now: number) => {
         const rect = el.getBoundingClientRect();
         const span = rect.height - innerHeight;
@@ -220,7 +223,14 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
         // The scene follows the scroll continuously, with a little easing so the wheel's steps don't show.
         const dt = Math.min(0.05, (now - (lastT || now)) / 1000);
         lastT = now;
-        smooth = reduce ? target : smooth + (target - smooth) * (1 - Math.exp(-dt * 5));
+        smooth = reduce ? target : smooth + (target - smooth) * (1 - Math.exp(-dt * 9));
+        slow = slow * 0.95 + (dt > 0.024 ? 1 : 0) * 0.05;
+        if (slow > 0.6 && ratio > 1) {
+          ratio = 1;
+          renderer.setPixelRatio(1);
+          resize();
+          slow = 0;
+        }
         const onScreen = rect.bottom > 0 && rect.top < innerHeight;
         if (onScreen) {
           const s = smooth * stages,
