@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 /**
  * The front page's opening: one continuous 3D shot driven by scroll. A messy
@@ -18,7 +18,7 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
   const wrap = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const rail = useRef<HTMLSpanElement>(null);
-  const [cap, setCap] = useState(0);
+  const capEls = useRef<(HTMLDivElement | null)[]>([]);
   const stages = captions.length - 1;
 
   useEffect(() => {
@@ -190,7 +190,6 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
         look = new THREE.Vector3();
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
       let smooth = 0;
-      let last = -1;
       let narrow = false;
       let fit = 1;
       // On narrow screens the scene is centred, so the plain pans lose their sideways offset.
@@ -217,13 +216,11 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
       const tick = (now: number) => {
         const rect = el.getBoundingClientRect();
         const span = rect.height - innerHeight;
-        const raw = span > 0 ? clamp(-rect.top / span) : 0;
-        // Scroll picks the stage; the move between stages plays at its own steady pace.
-        const target = Math.round(raw * stages) / stages;
+        const target = span > 0 ? clamp(-rect.top / span) : 0;
+        // The scene follows the scroll continuously, with a little easing so the wheel's steps don't show.
         const dt = Math.min(0.05, (now - (lastT || now)) / 1000);
         lastT = now;
-        smooth = reduce ? target : smooth + (target - smooth) * (1 - Math.exp(-dt * 2.6));
-        if (Math.abs(target - smooth) < 0.0005) smooth = target;
+        smooth = reduce ? target : smooth + (target - smooth) * (1 - Math.exp(-dt * 5));
         const onScreen = rect.bottom > 0 && rect.top < innerHeight;
         if (onScreen) {
           const s = smooth * stages,
@@ -231,7 +228,7 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
             local = s - seg;
           const tt = now / 1000;
           for (let i = 0; i < N; i++) {
-            const k = ease(clamp(local * 1.6 - 0.2 - delay[i] * 0.35));
+            const k = ease(clamp(local * 1.3 - delay[i] * 0.3));
             const A = L[seg][i],
               B = L[seg + 1][i];
             const wob = reduce ? 0 : Math.sin(tt * 1.2 + i) * 0.008;
@@ -249,7 +246,7 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
           const show = seg === stages - 1 ? ease(clamp((local - 0.6) / 0.4)) : 0;
           (panel.material as InstanceType<typeof THREE.MeshBasicMaterial>).opacity = show;
           (frame.material as InstanceType<typeof THREE.MeshPhysicalMaterial>).opacity = show;
-          const ck = ease(clamp(local * 1.2 - 0.1)),
+          const ck = ease(local),
             C0 = cam(seg),
             C1 = cam(seg + 1);
           look.set(lerp(C0[1][0], C1[1][0], ck), lerp(C0[1][1], C1[1][1], ck), lerp(C0[1][2], C1[1][2], ck));
@@ -258,11 +255,18 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
           camera.lookAt(look);
           if (!reduce) dust.rotation.y = tt * 0.02;
           renderer.render(scene, camera);
-          const ci = Math.min(stages, Math.round(smooth * stages));
-          if (ci !== last) {
-            last = ci;
-            setCap(ci);
-          }
+          const pos = smooth * stages;
+          capEls.current.forEach((c, i) => {
+            if (!c) return;
+            const d = pos - i;
+            const o = clamp(1 - Math.abs(d) * 2.2);
+            c.style.opacity = String(o);
+            c.style.transform = `translateY(${(-d * 60).toFixed(1)}px)`;
+            const on = o > 0.5;
+            c.style.pointerEvents = on ? "auto" : "none";
+            c.toggleAttribute("inert", !on);
+            c.setAttribute("aria-hidden", String(!on));
+          });
           if (rail.current) rail.current.style.transform = `scaleY(${smooth})`;
         }
         raf = requestAnimationFrame(tick);
@@ -283,15 +287,19 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
   }, [stages, onFallback]);
 
   return (
-    <section ref={wrap} className="film" style={{ height: `${stages * 80 + 100}vh` }} aria-label="How Pocket Analyst works">
-      {captions.map((_, i) => (
-        <span key={i} className="film-snap" style={{ top: `${i * 80}vh` }} aria-hidden="true" />
-      ))}
+    <section ref={wrap} className="film" style={{ height: `${stages * 90 + 100}vh` }} aria-label="How Pocket Analyst works">
       <div className="film-stage">
         <canvas ref={canvas} className="film-canvas" aria-hidden="true" />
         <div className="film-caps">
           {captions.map((c, i) => (
-            <div key={i} className={`film-cap ${i === cap ? "on" : ""}`} aria-hidden={i !== cap} inert={i !== cap}>
+            <div
+              key={i}
+              ref={(el) => {
+                capEls.current[i] = el;
+              }}
+              className="film-cap"
+              style={i ? { opacity: 0 } : undefined}
+            >
               {c}
             </div>
           ))}

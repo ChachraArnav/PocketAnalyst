@@ -1362,15 +1362,7 @@ tr:last-child td {
   left: 0;
   bottom: 0;
   width: 100%;
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.7s var(--ease), transform 0.9s var(--ease);
-  pointer-events: none;
-}
-.film-cap.on {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
+  will-change: opacity, transform;
 }
 .film-cap h1,
 .film-cap h2,
@@ -1532,16 +1524,6 @@ tr:last-child td {
 }
 
 /* Film: a lit room behind the canvas, and one scroll stop per stage */
-html:has(.film) {
-  scroll-snap-type: y proximity;
-}
-.film-snap {
-  position: absolute;
-  left: 0;
-  width: 1px;
-  height: 1px;
-  scroll-snap-align: start;
-}
 .film-stage {
   background:
     radial-gradient(60% 55% at 68% 45%, rgb(63 214 184 / 0.16), transparent 70%),
