@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState, type DragEvent } from "react";
 import { ACCEPTED } from "../lib/db";
 import { Film } from "./hero/Film";
+import { useSmoothScroll } from "../lib/smoothScroll";
 import { PrivacyMeter } from "./PrivacyMeter";
 
 const SAMPLES = [
@@ -116,6 +117,7 @@ const FEATURES = [
 
 export function Landing({ onOpen, busy, error }: { onOpen: (name: string, bytes: Uint8Array) => void; busy: Busy; error?: string }) {
   const [flat, setFlat] = useState(false);
+  useSmoothScroll();
   const goTry = () => document.getElementById("try")?.scrollIntoView({ behavior: "smooth" });
   const fallback = useCallback(() => setFlat(true), []);
   const cta = (
