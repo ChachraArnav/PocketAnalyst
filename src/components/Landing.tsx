@@ -16,7 +16,7 @@ function TryIt({ onOpen, busy, error }: { onOpen: (name: string, bytes: Uint8Arr
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const read = async (file: File) => onOpen(file.name, new Uint8Array(await file.arrayBuffer()));
-  const sample = async (file: string) => onOpen(file, new Uint8Array(await (await fetch(`/samples/${file}`)).arrayBuffer()));
+  const sample = async (file: string) => onOpen(file, new Uint8Array(await (await fetch(`${import.meta.env.BASE_URL}samples/${file}`)).arrayBuffer()));
   const drop = (e: DragEvent) => {
     e.preventDefault();
     setOver(false);
@@ -88,28 +88,28 @@ const FEATURES = [
     id: "fix",
     title: "It fixes the mess first.",
     body: "Duplicate rows, “West” next to “west ”, prices saved as text, blank cells. Pocket Analyst finds them as the file opens and fixes each in one click, with the SQL shown and an undo.",
-    shot: "/shots/fix.jpg",
+    shot: "shots/fix.jpg",
     alt: "A list of four problems found in an orders file, each with a Fix it button.",
   },
   {
     id: "why",
     title: "Then tells you why a number moved.",
     body: "Click any point on a trend. It splits the change from the period before by every category in the file, exactly, so the parts add up to the total. Most tools stop at the chart.",
-    shot: "/shots/why.jpg",
+    shot: "shots/why.jpg",
     alt: "A monthly temperature chart with one month selected and bars showing which kind of weather drove the change.",
   },
   {
     id: "join",
     title: "Two files? It joins them.",
     body: "Add a second file and it finds the column they share, tells you how many rows match, and adds the new columns. Save the whole report as one HTML file that opens anywhere.",
-    shot: "/shots/join.jpg",
+    shot: "shots/join.jpg",
     alt: "A panel suggesting to match two files on their region column, with 100% of rows matching.",
   },
   {
     id: "private",
     title: "And none of it leaves your computer.",
     body: "The database and the AI model run inside this tab. A live meter counts every byte the page sends, so you can check for yourself. Plain-English questions need Chrome or Edge with WebGPU.",
-    shot: "/shots/meter.jpg",
+    shot: "shots/meter.jpg",
     alt: "The privacy meter open, reading 0 bytes sent.",
   },
 ];
@@ -179,7 +179,7 @@ export function Landing({ onOpen, busy, error }: { onOpen: (name: string, bytes:
       {flat ? (
         <section className="flat-hero">
           {captions[0]}
-          <img src="/shots/app.jpg" alt="The Pocket Analyst report for a Seattle weather file." width={1920} height={1200} />
+          <img src={`${import.meta.env.BASE_URL}shots/app.jpg`} alt="The Pocket Analyst report for a Seattle weather file." width={1920} height={1200} />
         </section>
       ) : (
         <Film captions={captions} onFallback={fallback} />
@@ -193,7 +193,7 @@ export function Landing({ onOpen, busy, error }: { onOpen: (name: string, bytes:
               <p>{f.body}</p>
             </div>
             <figure>
-              <img src={f.shot} alt={f.alt} loading="lazy" />
+              <img src={import.meta.env.BASE_URL + f.shot} alt={f.alt} loading="lazy" />
             </figure>
           </article>
         ))}

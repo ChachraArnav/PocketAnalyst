@@ -35,7 +35,7 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
       if (!alive) return;
       let renderer: InstanceType<typeof THREE.WebGLRenderer>;
       try {
-        renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false });
+        renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
       } catch {
         onFallback?.();
         return;
@@ -43,7 +43,6 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
       renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color("#050d0c");
       scene.fog = new THREE.Fog("#050d0c", 7, 15);
 
       // A small studio of aqua and white light so the tiles read as glass.
@@ -70,6 +69,19 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
         N = COLS * ROWS;
       const world = new THREE.Group();
       scene.add(world);
+      // A faint glowing floor and slow dust, so the tiles sit in a space rather than a void.
+      const floor = new THREE.GridHelper(14, 56, "#1f6f62", "#0f2e2a");
+      floor.position.y = -0.32;
+      (floor.material as InstanceType<typeof THREE.LineBasicMaterial>).transparent = true;
+      (floor.material as InstanceType<typeof THREE.LineBasicMaterial>).opacity = 0.35;
+      world.add(floor);
+      const dustN = 260,
+        dustPos = new Float32Array(dustN * 3);
+      for (let i = 0; i < dustN; i++) dustPos.set([(Math.random() - 0.5) * 12, Math.random() * 4 - 0.3, (Math.random() - 0.5) * 8], i * 3);
+      const dustGeo = new THREE.BufferGeometry();
+      dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+      const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: "#7fe7d2", size: 0.018, transparent: true, opacity: 0.55, depthWrite: false }));
+      world.add(dust);
       const mesh = new THREE.InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 2, 0.18), new THREE.MeshPhysicalMaterial({ roughness: 0.22, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.15 }), N);
       world.add(mesh);
 
@@ -149,7 +161,7 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
         }
       }
 
-      const tex = new THREE.TextureLoader().load("/shots/app.jpg");
+      const tex = new THREE.TextureLoader().load(`${import.meta.env.BASE_URL}shots/app.jpg`);
       tex.colorSpace = THREE.SRGBColorSpace;
       const panel = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0 }));
       panel.position.set(0, 0.95, 0.02);
@@ -174,13 +186,15 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
         v = new THREE.Vector3(),
         sc = new THREE.Vector3(),
         tc = new THREE.Color(),
-        up = new THREE.Vector3(0, 1, 0);
+        up = new THREE.Vector3(0, 1, 0),
+        look = new THREE.Vector3();
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
       let smooth = 0;
       let last = -1;
       let narrow = false;
+      let fit = 1;
       // On narrow screens the scene is centred, so the plain pans lose their sideways offset.
-      const cam = (i: number): [number[], number[]] => (narrow && (i === 0 || i === 1 || i === 4) ? [[0, CAM[i][0][1], CAM[i][0][2] * (i === 4 ? 1.45 : 1)], [0, CAM[i][1][1], CAM[i][1][2]]] : CAM[i]);
+      const cam = (i: number): [number[], number[]] => (narrow && (i === 0 || i === 1 || i === 4) ? [[0, CAM[i][0][1], CAM[i][0][2] * (i === 4 ? 1.2 : 1)], [0, CAM[i][1][1], CAM[i][1][2]]] : CAM[i]);
 
       const resize = () => {
         const w = cv.clientWidth,
@@ -190,6 +204,8 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
         camera.fov = w < h ? 62 : 38;
         camera.updateProjectionMatrix();
         narrow = w < 1000;
+        // Pull the camera back on screens narrower than 16:9 so the whole scene stays in frame.
+        fit = Math.max(1, Math.pow(16 / 9 / (w / h), 0.75));
         world.position.x = narrow ? 0 : 1.15;
         world.position.y = w < h ? 0.55 : 0;
       };
@@ -197,11 +213,17 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
       ro.observe(cv);
       resize();
 
+      let lastT = 0;
       const tick = (now: number) => {
         const rect = el.getBoundingClientRect();
         const span = rect.height - innerHeight;
-        const target = span > 0 ? clamp(-rect.top / span) : 0;
-        smooth = reduce ? target : lerp(smooth, target, 0.09);
+        const raw = span > 0 ? clamp(-rect.top / span) : 0;
+        // Scroll picks the stage; the move between stages plays at its own steady pace.
+        const target = Math.round(raw * stages) / stages;
+        const dt = Math.min(0.05, (now - (lastT || now)) / 1000);
+        lastT = now;
+        smooth = reduce ? target : smooth + (target - smooth) * (1 - Math.exp(-dt * 2.6));
+        if (Math.abs(target - smooth) < 0.0005) smooth = target;
         const onScreen = rect.bottom > 0 && rect.top < innerHeight;
         if (onScreen) {
           const s = smooth * stages,
@@ -230,8 +252,11 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
           const ck = ease(clamp(local * 1.2 - 0.1)),
             C0 = cam(seg),
             C1 = cam(seg + 1);
+          look.set(lerp(C0[1][0], C1[1][0], ck), lerp(C0[1][1], C1[1][1], ck), lerp(C0[1][2], C1[1][2], ck));
           camera.position.set(lerp(C0[0][0], C1[0][0], ck), lerp(C0[0][1], C1[0][1], ck), lerp(C0[0][2], C1[0][2], ck) + (reduce ? 0 : Math.sin(tt * 0.3) * 0.05));
-          camera.lookAt(lerp(C0[1][0], C1[1][0], ck), lerp(C0[1][1], C1[1][1], ck), lerp(C0[1][2], C1[1][2], ck));
+          camera.position.sub(look).multiplyScalar(fit).add(look);
+          camera.lookAt(look);
+          if (!reduce) dust.rotation.y = tt * 0.02;
           renderer.render(scene, camera);
           const ci = Math.min(stages, Math.round(smooth * stages));
           if (ci !== last) {
@@ -258,7 +283,10 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
   }, [stages, onFallback]);
 
   return (
-    <section ref={wrap} className="film" style={{ height: `${(stages + 1) * 100 + 60}vh` }} aria-label="How Pocket Analyst works">
+    <section ref={wrap} className="film" style={{ height: `${stages * 80 + 100}vh` }} aria-label="How Pocket Analyst works">
+      {captions.map((_, i) => (
+        <span key={i} className="film-snap" style={{ top: `${i * 80}vh` }} aria-hidden="true" />
+      ))}
       <div className="film-stage">
         <canvas ref={canvas} className="film-canvas" aria-hidden="true" />
         <div className="film-caps">

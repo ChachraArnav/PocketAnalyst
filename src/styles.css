@@ -1530,3 +1530,30 @@ tr:last-child td {
     display: none;
   }
 }
+
+/* Film: a lit room behind the canvas, and one scroll stop per stage */
+html:has(.film) {
+  scroll-snap-type: y proximity;
+}
+.film-snap {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
+}
+.film-stage {
+  background:
+    radial-gradient(60% 55% at 68% 45%, rgb(63 214 184 / 0.16), transparent 70%),
+    radial-gradient(45% 40% at 88% 10%, rgb(51 140 237 / 0.12), transparent 70%),
+    radial-gradient(70% 50% at 15% 100%, rgb(0 168 136 / 0.1), transparent 70%),
+    #050d0c;
+}
+.film-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
