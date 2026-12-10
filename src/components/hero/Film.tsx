@@ -223,7 +223,8 @@ export function Film({ captions, onFallback }: { captions: ReactNode[]; onFallba
         // The scene follows the scroll continuously, with a little easing so the wheel's steps don't show.
         const dt = Math.min(0.05, (now - (lastT || now)) / 1000);
         lastT = now;
-        smooth = reduce ? target : smooth + (target - smooth) * (1 - Math.exp(-dt * 16));
+        // Follows the scroll with light easing even with reduced motion: it only moves when you scroll.
+        smooth += (target - smooth) * (1 - Math.exp(-dt * 16));
         slow = slow * 0.95 + (dt > 0.024 ? 1 : 0) * 0.05;
         if (slow > 0.6 && ratio > 1) {
           ratio = 1;
